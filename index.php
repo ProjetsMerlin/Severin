@@ -46,6 +46,24 @@ if (!$page || $slug === '404') {
     http_response_code(404);
     $page = $data['routes'][$lang . '/404'] ?? $data['routes'][$locale['langDefault'] . '/404'] ?? null;
 }
+/* ARTICLE DE BLOG */
+if (isset($_GET['id']) && http_response_code() !== 404) {
+    $post = null;
+    foreach ($page['components'] as $component) {
+        if ($component['component'] !== 'Blog') continue;
+        foreach ($component['data']['items'] as $item) {
+            if ((string) $item['id'] === $_GET['id']) $post = $item;
+        }
+    }
+    if ($post) {
+        $page['seo']['title'] = $post['title'];
+        $page['seo']['description'] = strip_tags($post['description'] ?? '');
+        $page['seo']['canonical'] = $route . '/' . $post['id'] . '/' . slugify($post['title']);
+    } else {
+        http_response_code(404);
+        $page = $data['routes'][$lang . '/404'] ?? $data['routes'][$locale['langDefault'] . '/404'] ?? null;
+    }
+}
 /* SEO */
 $siteUrl  = ($_SERVER['SERVER_NAME'] !== 'localhost') ? htmlspecialchars($config['siteUrlOnline']) : htmlspecialchars($config['siteUrl']);
 $titleSeo = htmlspecialchars($meta['siteName']) . ' - ' . htmlspecialchars($page['seo']['title'] ?? '');

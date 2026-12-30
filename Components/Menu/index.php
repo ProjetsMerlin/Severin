@@ -21,7 +21,7 @@
         <!-- Burger -->
         <button
             class="menu-burger"
-            aria-label="Ouvrir le menu"
+            aria-label="Open menu"
         >
             <span></span>
             <span></span>

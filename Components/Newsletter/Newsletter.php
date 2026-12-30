@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
     echo json_encode([
         'success' => false,
-        'message' => 'Méthode non autorisée.'
+        'message' => 'not authorised'
     ]);
 
     exit;
@@ -18,7 +18,7 @@ if (!$email) {
 
     echo json_encode([
         'success' => false,
-        'message' => 'Adresse email invalide.'
+        'message' => 'invalid mail'
     ]);
 
     exit;
@@ -50,7 +50,7 @@ foreach ($subscribers as $subscriber) {
 if ($exists) {
     echo json_encode([
         'success' => false,
-        'message' => 'Cette adresse est déjà inscrite.'
+        'message' => 'invalid mail'
     ]);
 
     exit;
@@ -118,5 +118,5 @@ if (
 
 echo json_encode([
     'success' => true,
-    'message' => 'Inscription confirmée. Merci !'
+    'message' => 'Success !'
 ]);

@@ -8,17 +8,17 @@ function renderNewsletter(array $data) {
         </h3>
         <form class="newsletter-form" action="<?= $data['action'] ?? '#' ?>">
             <input type="text" name="website" style="display:none;">
-            <label for="email">Adresse email</label>
+            <label for="email"><?= $data['placeholder'] ?? "@"; ?></label>
             <input
                 id="email"
                 type="email"
                 name="email"
-                placeholder="<?= $data['placeholder'] ?? 'Votre adresse email' ?>"
+                placeholder="<?= $data['placeholder'] ?? "@" ?>"
                 required
                 autocomplete="email"
             >
             <button type="submit">
-                <?= $data['button'] ?? 'S’inscrire' ?>
+                <?= $data['button'] ?? '=>' ?>
             </button>
         </form>
     </div>
