@@ -2,7 +2,7 @@
 function renderGallery($data)
 {
 ?>
-<section <?= !empty($data['anchor']) ? 'id="' . slugify($data['anchor']) . '"' : '' ?>
+<section data-anchor="<?= !empty($data['anchor']) ? slugify($data['anchor']) : '' ?>"
     class="gallery <?= $data['class'] ?? '' ?>">
     <div class="gallery-container">
         <?php if (!empty($data['items'])) : ?>

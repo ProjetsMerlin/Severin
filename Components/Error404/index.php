@@ -8,16 +8,16 @@ function renderError404($data)
             <?= $data['code'] ?? '404' ?>
         </h1>
         <h2 class="error404-title">
-            <?= $data['title'] ?? 'Page introuvable' ?>
+            <?= $data['title'] ?? 'Page no found' ?>
         </h2>
         <p class="error404-text">
-            <?= $data['text'] ?? 'La page que vous recherchez semble inexistante.' ?>
+            <?= $data['text'] ?? 'Oups !' ?>
         </p>
         <a
             href="<?= $data['button']['link'] ?? '' ?>"
             class="error404-button"
         >
-            <?= $data['button']['label'] ?? 'Retour accueil' ?>
+            <?= $data['button']['label'] ?? 'Go back' ?>
         </a>
     </div>
 </section>

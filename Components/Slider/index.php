@@ -2,7 +2,7 @@
 function renderSlider($data)
 {
 ?>
-<section <?= !empty($data['anchor']) ? 'id="' . slugify($data['anchor']) . '"' : '' ?> class="slider <?= $data['class'] ?? '' ?>">
+<section data-anchor="<?= !empty($data['anchor']) ? slugify($data['anchor']) : '' ?>" class="slider <?= $data['class'] ?? '' ?>">
     <div class="slider-track">
         <?php foreach ($data['items'] as $item) : ?>
             <div class="slider-item">

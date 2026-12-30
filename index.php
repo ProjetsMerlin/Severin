@@ -23,7 +23,7 @@ if (true === WP_API) {
 }
 /* READ DATA JSON */
 $data = json_decode($response, true);
-if (!is_array($data)) : http_response_code(500); exit('Réponse Severin invalide'); endif;
+if (!is_array($data)) : http_response_code(500); exit('invalid response Severin'); endif;
 $config = $data['config'];
 $locale = $data['locale'];
 $meta = $data['meta'];
@@ -86,6 +86,7 @@ if ($route === 'sitemap.xml') {
     $lastmod = date('Y-m-d', filemtime('admin/data.json'));
     $items = '';
     foreach ($data['routes'] as $slug => $routeData) {
+        if (in_array($slug, ['robots.txt', 'sitemap.xml'], true) || str_ends_with($slug, '/404') || ($routeData['seo']['sitemap'] ?? true) === false) continue;
         $priority = $routeData['seo']['priority'] ?? 0.5;
         $items .= "  <url>\n";
         $items .= "    <loc>" . $siteUrl . htmlspecialchars($slug) . "</loc>\n";

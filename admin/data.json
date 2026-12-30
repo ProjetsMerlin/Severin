@@ -741,7 +741,8 @@
                 "description": "Page de remerciement",
                 "priority": 0.2,
                 "canonical": "fr/merci",
-                "siteImageShare": "assets/images/share.png"
+                "siteImageShare": "assets/images/share.png",
+                "sitemap": false
             },
             "components": [
                 {
