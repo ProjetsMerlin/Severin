@@ -144,9 +144,8 @@ function severin_api(WP_REST_Request $request) {
     $routes = [];
 
     foreach ($pages as $post) {
-        $lang = get_post_meta($post->ID, '_severin_lang', true) ?: $langDefault; // !!
-        $slug = $post->post_name;
-
+        $lang = function_exists('pll_get_post_language') ? (pll_get_post_language($post->ID, 'slug') ?: $langDefault) : $langDefault;
+        $slug = preg_replace('/^404-\d+$/', '404', $post->post_name);
         $composants = get_field('commponents', $post->ID) ?: [];
         $components = [];
         foreach ($composants as $component) {

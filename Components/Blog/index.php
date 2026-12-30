@@ -39,6 +39,7 @@ function renderBlog(Array $data)
             <article class="blog-card">
                 <?php if ( $item['image'] ) : ?>
                 <a
+                class="blog-image"
                 href="<?= htmlspecialchars($lang . '/' . ($_GET['page'] ?? '') . '/' . $item['id'] . '/' . slugify($item['title'])) ?>"
                 >
                     <img
