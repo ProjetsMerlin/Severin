@@ -1,5 +1,6 @@
 <?php
-    function renderMenu($data) {
+    function renderMenu(Array $data) {
+    global $route;
 ?>
 
 <header data-anchor="<?=  $data["anchor"] ? slugify($data["anchor"]) : ""; ?>"class="menu <?= $data['class'] ?? '' ?>">
@@ -32,7 +33,7 @@
             <ul>
                 <?php foreach ($data['links'] as $link): ?>
                     <li>
-                        <a class="<?php if (isset($_GET['page']) && htmlspecialchars($_GET['lang']) . "/" . htmlspecialchars($_GET['page']) === $link['url']): ?>active<?php endif; ?>" title="<?= $link['label'] ?>" href="<?= $link['url'] ?>" target="<?= $link["target"] ?>">
+                        <a class="<?= $route === $link['url'] ? 'active' : '' ?>" title="<?= $link['label'] ?>" href="<?= $link['url'] ?>" target="<?= $link["target"] ?>">
                             <?= $link['label'] ?>
                         </a>
                     </li>

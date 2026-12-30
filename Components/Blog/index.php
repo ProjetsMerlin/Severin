@@ -1,6 +1,7 @@
 <?php
-function renderBlog($data)
+function renderBlog(Array $data)
     {
+        global $lang;
 ?>
 <?php if( isset($_GET["id"])) : ?>
 <section data-anchor="<?=  $data["anchor"] ? slugify($data["anchor"]) : ""; ?>" class="single <?= $data['class'] ?? '' ?>">
@@ -37,7 +38,9 @@ function renderBlog($data)
             <?php foreach ($data['items'] as $item): ?>
             <article class="blog-card">
                 <?php if ( $item['image'] ) : ?>
-                <a href="<?= htmlspecialchars($_GET["lang"]); ?>/<?= htmlspecialchars($_GET["page"]); ?>/<?= $item['id'] ?>/<?= slugify($item['title']) ?>" class="blog-image">
+                <a
+                href="<?= htmlspecialchars($lang . '/' . ($_GET['page'] ?? '') . '/' . $item['id'] . '/' . slugify($item['title'])) ?>"
+                >
                     <img
                     loading="lazy"
                     src="<?= $item['image'] ?>"
@@ -51,7 +54,7 @@ function renderBlog($data)
                         <?= $item['date'] ?? ""; ?>
                     </div>
                     <h3 class="blog-card-title">
-                        <a href="<?= htmlspecialchars($_GET["page"]); ?>/<?= $item['id'] ?>/<?= slugify($item['title']) ?>">
+                        <a href="<?= htmlspecialchars($lang . '/' . ($_GET['page'] ?? '') . '/' . $item['id'] . '/' . slugify($item['title'])) ?>" >
                             <?= $item['title'] ?? ""; ?>
                         </a>
                     </h3>

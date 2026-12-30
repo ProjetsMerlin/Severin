@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const result = await response.json();
             if( true === result.success) {
                 form.reset();
-                window.location.href = document.body.getAttribute('data-baseurl') + 'merci';
+                window.location.href = document.body.dataset.baseurl + document.body.dataset.lang + '/merci';
             }
             else {
                 alert(result.message);

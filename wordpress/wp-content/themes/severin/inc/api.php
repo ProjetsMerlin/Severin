@@ -92,34 +92,43 @@ function severin_api(WP_REST_Request $request) {
     
     $fixedContent = array();
     foreach ($contenusFixe as $contenuFixe) {
-        $cpts = get_field('commponents', $contenuFixe->ID);
+        $cpts = get_field('commponents', $contenuFixe->ID) ?: [];
         foreach ($cpts as $cpt) {
-            $fixedContent = array($contenuFixe->post_title => get_fields($cpt->ID));
+            $fixedContent[$contenuFixe->post_title] = get_fields($cpt->ID);
         }
     }
 
-    $languages["slugs"] = array( str_replace( '_', '-', get_locale() ));
-    $languages["locales"] = array( explode('_', get_locale())[0] => str_replace( '_', '-', get_locale() ) );
+    $slugs = [$langDefault];
+    $locales = [$langDefault => str_replace('_', '-', get_locale())];
+    $homePages = [];
 
-    if (function_exists('pll_the_languages')) {
-        $translations = pll_the_languages( array( 'raw' => 1 ) );
-        $languages = array();
-        foreach ($translations as $key => $translation) {
-            $languages["slugs"][] = $translation["slug"];
-            $languages["locales"][$key] = $translation["locale"];
+    if (function_exists('pll_languages_list')) {
+        $slugs = pll_languages_list(['fields' => 'slug']);
+        $locales = array_combine($slugs, array_map(
+            fn($l) => str_replace('_', '-', $l),
+            pll_languages_list(['fields' => 'locale'])
+        ));
+
+        $frontId = (int) get_option('page_on_front');
+        foreach ($slugs as $code) {
+            $homeId = pll_get_post($frontId, $code);
+            if (!$homeId) continue;
+            $path = $code . '/' . get_post_field('post_name', $homeId);
+            if ($code === $langDefault) {
+                $config['defaultPage'] = $path;
+            } else {
+                $homePages[$code] = $path;
+            }
         }
     }
+
+    $config['homePages'] = $homePages;
+    $locale = ["languages" => $slugs, "langDefault" => $langDefault, "langCode" => $locales];
    
-    $locale = [
-        "languages" => $languages["slugs"],
-        "langDefault" => $langDefault,
-        "langCode" => $languages["locales"]
-    ];
-    
     $meta = [
         "siteName" => get_bloginfo('name'),
         "description" => get_bloginfo('description'),
-        "author" => ucfirst(get_userdata(1)->user_login),
+        "author" => get_bloginfo('name'),
         "siteImageShare" => wp_get_attachment_image_url ( get_theme_mod('severin_share_image', ''), 'full' ) ?: '',
         "charset" => get_bloginfo('charset')
     ];
@@ -136,14 +145,15 @@ function severin_api(WP_REST_Request $request) {
         $lang = get_post_meta($post->ID, '_severin_lang', true) ?: $langDefault; // !!
         $slug = $post->post_name;
 
-        $composants = get_field('commponents', $post->ID);
-
-        $components = array();
+        $composants = get_field('commponents', $post->ID) ?: [];
+        $components = [];
         foreach ($composants as $component) {
-            $components[] = array(
-                'component' => get_the_terms($component->ID, 'severin_cateroy_components')[0]->name,
-                'data' => get_fields($component->ID)
-            );
+            $terms = get_the_terms($component->ID, 'severin_cateroy_components');
+            if (empty($terms) || is_wp_error($terms)) continue;
+            $components[] = [
+                'component' => $terms[0]->name,
+                'data' => get_fields($component->ID) ?: [],
+            ];
         }
 
         if (!is_array($components)) $components = [];

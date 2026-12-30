@@ -1,6 +1,6 @@
 <?php
 /* LOGS ERREUR */
-function custom_error_handler($errno, $errstr, $errfile, $errline) { $error_message = "[" . date("Y-m-d H:i:s") . "] "; $error_message .= "Erreur : [$errno] $errstr - Fichier : $errfile - Ligne : $errline\n"; $log_file = __DIR__ . '/error_log.txt'; error_log($error_message, 3, $log_file); if (ini_get("display_errors")) { echo $error_message; } return false; } set_error_handler("custom_error_handler"); register_shutdown_function(function () { $error = error_get_last(); if ($error !== null && ($error['type'] === E_ERROR || $error['type'] === E_PARSE)) { custom_error_handler($error['type'], $error['message'], $error['file'], $error['line']); } }); error_reporting(E_ALL);
+function custom_error_handler(Array $errno, Array $errstr, Array $errfile, Array $errline) { $error_message = "[" . date("Y-m-d H:i:s") . "] "; $error_message .= "Erreur : [$errno] $errstr - Fichier : $errfile - Ligne : $errline\n"; $log_file = __DIR__ . '/error_log.txt'; error_log($error_message, 3, $log_file); if (ini_get("display_errors")) { echo $error_message; } return false; } set_error_handler("custom_error_handler"); register_shutdown_function(function () { $error = error_get_last(); if ($error !== null && ($error['type'] === E_ERROR || $error['type'] === E_PARSE)) { custom_error_handler($error['type'], $error['message'], $error['file'], $error['line']); } }); error_reporting(E_ALL);
 /* SLUG FONCTION */
 function slugify(String $string){ $string = trim($string); $string = iconv( 'UTF-8', 'ASCII//TRANSLIT', $string ); $string = strtolower($string); $string = preg_replace( '/[^a-z0-9]+/', '-', $string ); $string = trim($string, '-'); return $string; }
 /* FIXED CONTENT */
@@ -33,7 +33,9 @@ $hasLang = in_array($requested, $locale['languages'], true);
 $lang = $hasLang ? $requested : $locale['langDefault'];
 $slug = $_GET['page'] ?? '';
 $slug = is_string($slug) ? trim($slug, '/') : '';
-if ($slug === '' || $slug === 'index.php') {
+if (in_array($slug, ['robots.txt', 'sitemap.xml'], true)) {
+    $route = $slug;
+} elseif ($slug === '' || $slug === 'index.php') {
     $home = $lang === $locale['langDefault'] ? $config['defaultPage'] : ($config['homePages'][$lang] ?? null);
     $route = ($requested === '' || $hasLang) ? $home : null;
 } else {
@@ -94,32 +96,35 @@ $assets['scripts'] = array_unique($assets['scripts']);
 $assets['styles'] = array_unique($assets['styles']);
 ?>
 <!DOCTYPE html>
-<html lang="<?= $locale['langCode'][$locale['langDefault']] ?? $locale['langDefault'] ?>">
+<html lang="<?= $locale['langCode'][$lang] ?? $lang ?>">
 <head>
+    <?php
+    $description = htmlspecialchars(($page['seo']['description'] ?? '') ?: $meta['description']);
+    $image = ($page['seo']['siteImageShare'] ?? '') ?: $meta['siteImageShare'];
+    if (!preg_match('#^https?://#', $image)) $image = $siteUrl . ltrim($image, '/');
+    $image = htmlspecialchars($image);
+    $ogLocale = str_replace('-', '_', $locale['langCode'][$lang] ?? $lang);
+    ?>
     <meta charset="<?= $meta['charset'] ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= $titleSeo ?></title>
-    <meta name="description" content="<?= htmlspecialchars($page['seo']['description']) ?? htmlspecialchars($meta['description']) ?>">
+    <meta name="description" content="<?= $description; ?>">
     <meta name="author" content="<?= htmlspecialchars($meta['author']) ?>">
     <base href="<?= $siteUrl ?>">
     <!-- Open Graph -->
-    <?php
-    $balisesOgg = '
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="' . $titleSeo. '">
-    <meta property="og:title" content="' . $titleSeo. '" />
-    <meta property="og:description" content="' . htmlspecialchars($page['seo']['description']) ?? htmlspecialchars($meta['description']) . '" />
-    <meta property="og:image" content="' . htmlspecialchars($page['seo']['siteImageShare']) ?? htmlspecialchars($meta['siteImageShare']) . '" />
-    <meta property="og:url" content="' . $siteUrl . '" />
+    <meta name="apple-mobile-web-app-title" content="<?= $titleSeo ?>">
+    <meta property="og:title" content="<?= $titleSeo ?>">
+    <meta property="og:description" content="<?= $description ?>">
+    <meta property="og:image" content="<?= $image ?>">
+    <meta property="og:url" content="<?= htmlspecialchars($canonical) ?>">
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="' . $locale['langCode'][$locale['langDefault']] ?? $locale['langDefault'] . '" />
-    <meta name="twitter:title" content="' . $titleSeo. '" />
-    <meta name="twitter:description" content="' . htmlspecialchars($page['seo']['description']) ?? htmlspecialchars($meta['description']) . '" />
-    <meta name="twitter:image" content="' . htmlspecialchars($page['seo']['siteImageShare']) ?? htmlspecialchars($meta['siteImageShare']) . '" />
-    <meta name="twitter:url" content="' . $siteUrl . '" />';
-    echo $balisesOgg;
-    ?>
+    <meta property="og:locale" content="<?= htmlspecialchars($ogLocale) ?>">
+    <meta name="twitter:title" content="<?= $titleSeo ?>">
+    <meta name="twitter:description" content="<?= $description ?>">
+    <meta name="twitter:image" content="<?= $image ?>">
+    <meta name="twitter:url" content="<?= htmlspecialchars($canonical) ?>">
     <link rel="canonical" href="<?= htmlspecialchars($canonical) ?>">
     <!-- favicons | generate by https://realfavicongenerator.net/  -->
     <link rel="icon" type="image/png" href="assets/images/favicon-96x96.png" sizes="96x96" />

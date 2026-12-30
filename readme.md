@@ -1,7 +1,7 @@
 # Severin
 
 Severin est un projet minimaliste tout en étant le plus complet possible.
-Ce système est un CMS JSON component-based, tournant sous PHP natif, et dont les assets sont compilés avec Vite (React).
+Ce système est un CMS JSON component-based, tournant sous PHP natif, et dont les assets sont compilés avec Vite.
 Référencé, sécurisé et très léger, il conviendra pour des sites vitrines multilingues et performants.
 
 ## Objectifs
@@ -85,7 +85,8 @@ Severin dispose d'une sécurité de base, principalement via le fichier `.htacce
 `npm run build`
 
 2. Modifiez à votre guise le fichier `data.json` manuellement ou via l'admin `/admin`.
-Pour y accéder, le mot de passe se trouve dans le fichier `/admin/login.php` — **pensez à le changer une fois votre projet en ligne !**
+Pour y accéder, le mot de passe se trouve dans le fichier `/admin/login.php`
+⚠️ **pensez à le changer une fois votre projet en ligne !**
 
 3. Mettez le tout en ligne. En production, seuls ces fichiers sont nécessaires :
 
@@ -93,7 +94,7 @@ Pour y accéder, le mot de passe se trouve dans le fichier `/admin/login.php` �
 | ------------------- | ----------------------------------------- |
 | `/admin/data.json`  | Contenu & structure du site               |
 | `/assets`           | Assets compilés & fichiers statiques      |
-| `/Composants`       | Composants UI avec SCSS et JS éditables   |
+| `/Components`       | Composants UI avec SCSS et JS éditables   |
 | `index.php`         | Point d'entrée & moteur SEO               |
 | `.htaccess`         | Routing & sécurité                        |
 
@@ -127,6 +128,11 @@ Pricing ✔️
 Slider ✔️  
 Testimonial ✔️  
 Timeline ✔️  
+
+### Attention
+
+Pour la sécurité, pensez à ne pas versionner ce projet à vous qui afficherait votre mot de passe du fichier login.php et les adresses emails du composant "newsletter" écrit dans l'admin et dans le fichier newsletter.json.
+Pensez également à supprimer l'utilisateur Wprdpress de la base de donnée sql située dans le thème si vous l'utilisé pour lancer le projet.
 
 ### Dépendance(s)
 
