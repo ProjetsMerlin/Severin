@@ -85,6 +85,7 @@ function severin_api(WP_REST_Request $request) {
     ];
     
     $contenusFixe = get_posts([
+        'lang' => '',
         'post_type' => ['fixedcontent'],
         'post_status' => 'publish',
         'numberposts' => -1
@@ -134,6 +135,7 @@ function severin_api(WP_REST_Request $request) {
     ];
 
     $pages = get_posts([
+        'lang' => '',
         'post_type' => ['page'],
         'post_status' => 'publish',
         'numberposts' => -1
