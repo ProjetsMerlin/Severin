@@ -70,6 +70,7 @@ function severin_api(WP_REST_Request $request) {
         "siteUrl" => get_theme_mod('severin_site_url', site_url()),
         "siteUrlOnline" => get_theme_mod('severin_site_url_online', site_url()),
         "defaultPage" => $langDefault . '/' . get_post_field('post_name', get_option('page_on_front')),
+        "homePages" => [],
         'theme' => [
             "color_title" => get_theme_mod('severin_color_title', '#ff0057'),
             "color_text" => get_theme_mod('severin_color_text', '#666666'),

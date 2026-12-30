@@ -132,7 +132,7 @@ Timeline ✔️
 
 | Label               | Description                                | URL                                           | Required       |
 | ------------------- | -------------------------------------------|---------------------------------------------- | -------------- |
-| JSON Editor         |  Pour éditer le data.json depuis l'admin   | https://cdn.jsdelivr.net/npm/jsoneditor/      | Non requis     |
+| JSON Editor         |  Pour éditer le data.json depuis l'admin   | <https://cdn.jsdelivr.net/npm/jsoneditor/>      | Non requis     |
 
 ---
 
@@ -146,9 +146,9 @@ L'idée serait de partager ce type de fichier pour changer d'apparence, de conte
 
 J'ai également rendu compatible le projet à Wordpress.
 
-Pour ce faire, il faut télécharger le thème "Severin" situé dans le dossier /wordpress/wp-content/themes du dépôt, et de renseigner la constante "**WP_API**" de l'index.php à "**TRUE**".
+Pour ce faire, il faut télécharger le thème "Severin" situé dans le dossier /wordpress/wp-content/themes du dépôt, et de renseigner la constante "**WP_API**" de l'index.php comme étant à "**TRUE**".
 
-Vous pouvez ensuite éditer l'endpoint de l'API vers votre Wordprress et installer le thème. Une fois installé, le thème vous proposera d'installer des plugins utiles et non obligatoires mais dans le but de sécuriser votre Wordpress ou de faciliter la gestion de contenu. Parmi eux, un plugin est obligatoire pour la construction des composants dont le contenu sera dynamique via le dashboard de Wordpress. Ainsi, il est possible de construire un site avec Wordpress et la célèbre extention "**ACF**". Vous devez également installer le fichier **acf.json** pour installer les nouveaux types de posts et les composants d'exemples.
+Vous pouvez ensuite éditer l'endpoint de l'API vers votre Wordprress et installer le thème. Une fois installé, le thème vous proposera d'installer des plugins utiles et non obligatoires mais dans le but de sécuriser votre Wordpress ou de faciliter la gestion de contenu. Parmi eux, un plugin est obligatoire pour la construction des composants dont le contenu sera dynamique via le dashboard de Wordpress. Ainsi, il est possible de construire un site avec Wordpress et la célèbre extension "**ACF**". Vous devez également installer le fichier **acf.json** pour installer les nouveaux types de posts et les composants d'exemples.
 
 Enfin, vous pouvez installer le plugin **Poly Lang** pour faire de votre projet, un site web **multilingue**.
 

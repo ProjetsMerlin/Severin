@@ -6,11 +6,11 @@ function slugify(String $string){ $string = trim($string); $string = iconv( 'UTF
 /* FIXED CONTENT */
 function fixedContent(String $name) { global $data, $lang; $component = explode('_', $name)[0]; if( empty ( $data['fixedContent'][$name . "_" . $lang] ) ) { return; } require_once "Components/".$component."/index.php"; $function = 'render' . $component; $function( $data['fixedContent'][$name . "_" . $lang] ); }
 /* SWitCH data.json - API WORDPRESS */
-define('WP_API', true);
+define('WP_API', false);
 $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $host = $_SERVER['HTTP_HOST'];
 if (true === WP_API) {
-    $jsonFile = $protocol . '://' . $host . '/projets/lintermediaire/en_cours/Severina/wordpress/wp-json/severin/v1/severin';
+    $jsonFile = $protocol . '://' . $host . '/perso/Severin/wordpress/wp-json/severin/v1/severin';
     $response = file_get_contents($jsonFile);
     if ($response === false) : http_response_code(500); exit('API Severin inaccessible'); endif;
 } else {
@@ -28,13 +28,22 @@ $config = $data['config'];
 $locale = $data['locale'];
 $meta = $data['meta'];
 /* ROUTING */
-$lang = isset($_GET['lang']) ? htmlspecialchars($_GET['lang']) : $locale['langDefault'];
-$lang = in_array($lang, $locale['languages']) ? $lang : $locale['langDefault'];
-$route = empty($_GET['page']) ? $config['defaultPage'] : $lang . '/' . htmlspecialchars($_GET['page']);
-$route = preg_match('/^[a-zA-Z0-9\-_.\/]+$/', $route) ? $route : $config['defaultPage'][$lang];
-$route === 'index.php' && $route = $config['defaultPage'];
-$page = $data['routes'][$route] ?? null;
-if (!$page) : http_response_code(404); $page = $data['routes'][$lang . '/404'] ?? $data['routes'][$locale['langDefault'] . '/404'] ?? null;endif;
+$requested = $_GET['lang'] ?? '';
+$hasLang = in_array($requested, $locale['languages'], true);
+$lang = $hasLang ? $requested : $locale['langDefault'];
+$slug = $_GET['page'] ?? '';
+$slug = is_string($slug) ? trim($slug, '/') : '';
+if ($slug === '' || $slug === 'index.php') {
+    $home = $lang === $locale['langDefault'] ? $config['defaultPage'] : ($config['homePages'][$lang] ?? null);
+    $route = ($requested === '' || $hasLang) ? $home : null;
+} else {
+    $route = $hasLang ? $lang . '/' . $slug : null;
+}
+$page = $route !== null ? ($data['routes'][$route] ?? null) : null;
+if (!$page || $slug === '404') {
+    http_response_code(404);
+    $page = $data['routes'][$lang . '/404'] ?? $data['routes'][$locale['langDefault'] . '/404'] ?? null;
+}
 /* SEO */
 $siteUrl  = ($_SERVER['SERVER_NAME'] !== 'localhost') ? htmlspecialchars($config['siteUrlOnline']) : htmlspecialchars($config['siteUrl']);
 $titleSeo = htmlspecialchars($meta['siteName']) . ' - ' . htmlspecialchars($page['seo']['title']);

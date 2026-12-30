@@ -1,24 +1,25 @@
 {
     "config": {
         "siteVersion": "1.0",
-        "siteUrl": "http://localhost/projets/lintermediaire/en_cours/Severina/",
+        "siteUrl": "http://localhost/perso/Severin/",
         "siteUrlOnline": "https://lintermediaire.be/severin/",
         "defaultPage": "fr/bienvenue",
+        "homePages": { "nl": "nl/welkom" },
         "theme": {
-            "color_title" : "#ff0057",
-            "color_text" : "#666666",
-            "color_dark" : "#000000",
+            "color_title": "#ff0057",
+            "color_text": "#666666",
+            "color_dark": "#000000",
             "color_light": "#ffffff",
-            "color_background" : "#f7f7f7",
-            "radius-md" : "12px",
-            "radius-lg" : "18px",
-            "shadow-md" : "0px 30px rgba(0,0,0,0.04)",
-            "transition-base" : ".3s"
+            "color_background": "#f7f7f7",
+            "radius-md": "12px",
+            "radius-lg": "18px",
+            "shadow-md": "0px 30px rgba(0,0,0,0.04)",
+            "transition-base": ".3s"
         }
     },
-    "fixedContent" : {
-        "Cta_fr" : {
-            "anchor" : "",
+    "fixedContent": {
+        "Cta_fr": {
+            "anchor": "",
             "class": "cta-default",
             "subtitle": "Severin",
             "title": "Une <b class='color_primary'>architecture moderne</b> et ultra <b class='color_primary'>performante</b>",
@@ -35,12 +36,12 @@
             }
         },
         "Menu_fr": {
-            "anchor" : "",
+            "anchor": "",
             "class": "menu-default",
             "logo": {
                 "image": "assets/images/favicon.ico",
                 "alt": "Logo",
-                "link": "fr/bienvenue"  
+                "link": "fr/bienvenue"
             },
             "links": [
                 {
@@ -76,12 +77,12 @@
             ]
         },
         "Menu_nl": {
-            "anchor" : "",
+            "anchor": "",
             "class": "menu-default",
             "logo": {
                 "image": "assets/images/favicon.ico",
                 "alt": "Logo",
-                "link": "fr/bienvenue"  
+                "link": "fr/bienvenue"
             },
             "links": [
                 {
@@ -117,7 +118,7 @@
             ]
         },
         "Footer_fr": {
-            "anchor" : "",
+            "anchor": "",
             "class": "footer-default",
             "text": "© 2026 Severin — Tous droits réservés.",
             "socials": [
@@ -143,24 +144,27 @@
                 }
             ]
         },
-        "Newsletter_fr" : {
-            "anchor" : "",
+        "Newsletter_fr": {
+            "anchor": "",
             "class": "newsletter-default",
-            "title" : "<span class='color_light'>Inscription à notre </span>Newsletter",
+            "title": "<span class='color_light'>Inscription à notre </span>Newsletter",
             "placeholder": "Votre adresse email",
             "button": "S’inscrire",
             "action": "Components/Newsletter/Newsletter.php"
         }
     },
-    "locale" : {
-        "languages": ["fr", "nl"],
+    "locale": {
+        "languages": [
+            "fr",
+            "nl"
+        ],
         "langDefault": "fr",
         "langCode": {
             "fr": "fr-FR",
             "nl": "nl-NL"
         }
     },
-    "meta" : {
+    "meta": {
         "siteName": "Severin",
         "description": "Site exemple basé sur des composants PHP",
         "author": "Merlin",
@@ -173,14 +177,14 @@
                 "title": "Page non trouvée",
                 "description": "La page que vous recherchez n'existe pas.",
                 "priority": 0.1,
-                "canonical" : "fr/404",
+                "canonical": "fr/404",
                 "siteImageShare": "assets/images/share.png"
             },
             "components": [
                 {
                     "component": "Error404",
                     "data": {
-                        "anchor" : "",
+                        "anchor": "",
                         "class": "error404-default",
                         "code": "404",
                         "title": "Page introuvable",
@@ -193,19 +197,44 @@
                 }
             ]
         },
+        "nl/404": {
+            "seo": {
+                "title": "Pagina 404",
+                "description": "Het pagina no found.",
+                "priority": 0.1,
+                "canonical": "nl/404",
+                "siteImageShare": "assets/images/share.png"
+            },
+            "components": [
+                {
+                    "component": "Error404",
+                    "data": {
+                        "anchor": "",
+                        "class": "error404-default",
+                        "code": "404",
+                        "title": "Pagina 404",
+                        "text": "lorem ipsum dolor",
+                        "button": {
+                            "label": "Terug",
+                            "link": "nl"
+                        }
+                    }
+                }
+            ]
+        },
         "fr/bienvenue": {
             "seo": {
                 "title": "Bienvenue",
                 "description": "Présentation de Séverin",
-                "priority": 0.9,
-                "canonical" : "fr/bienvenue",
+                "priority": 0.90,
+                "canonical": "fr/bienvenue",
                 "siteImageShare": "assets/images/share.png"
             },
             "components": [
                 {
                     "component": "Cta",
                     "data": {
-                        "anchor" : "",
+                        "anchor": "",
                         "class": "cta-default",
                         "subtitle": "Severin",
                         "title": "Une <b class='color_primary'>architecture moderne</b> et ultra <b class='color_primary'>performante</b>",
@@ -225,7 +254,7 @@
                 {
                     "component": "Hero",
                     "data": {
-                        "anchor" : "decouvrir",
+                        "anchor": "decouvrir",
                         "class": "hero-default",
                         "image": "assets/images/hero-home.jpg",
                         "subtitle": "Architecture modulaire et éditable",
@@ -241,7 +270,7 @@
                 {
                     "component": "Hero",
                     "data": {
-                        "anchor" : "",
+                        "anchor": "",
                         "class": "hero-default inverted",
                         "image": "assets/images/hero.jpg",
                         "subtitle": "Components based",
@@ -255,9 +284,9 @@
                 },
                 {
                     "component": "Introduction",
-                    "data" : {
+                    "data": {
                         "anchor": "",
-                        "class" : "introduction-default bg_background" ,
+                        "class": "introduction-default bg_background",
                         "subtitle": "Avis clients",
                         "title": "Ils nous font confiance",
                         "text": "Découvrez les retours de nos clients et partenaires après leurs collaborations avec notre équipe."
@@ -266,7 +295,7 @@
                 {
                     "component": "Testimonial",
                     "data": {
-                        "anchor" : "",
+                        "anchor": "",
                         "class": "testimonials-default",
                         "items": [
                             {
@@ -299,15 +328,15 @@
             "seo": {
                 "title": "Bienvenue",
                 "description": "Présentation de Séverin",
-                "priority": 0.9,
-                "canonical" : "nl/welkom",
+                "priority": 0.90,
+                "canonical": "nl/welkom",
                 "siteImageShare": "assets/images/share.png"
             },
             "components": [
                 {
                     "component": "Cta",
                     "data": {
-                        "anchor" : "",
+                        "anchor": "",
                         "class": "cta-default",
                         "subtitle": "Severin",
                         "title": "Een <b class='color_primary'>architectuur moderne</b> et ultra <b class='color_primary'>performante</b>",
@@ -327,7 +356,7 @@
                 {
                     "component": "Hero",
                     "data": {
-                        "anchor" : "decouvrir",
+                        "anchor": "decouvrir",
                         "class": "hero-default",
                         "image": "assets/images/hero-home.jpg",
                         "subtitle": "Architecture modulaire et éditable",
@@ -346,16 +375,16 @@
             "seo": {
                 "title": "Blog",
                 "description": "Les derniers articles et actualités",
-                "priority": 0.7,
-                "canonical" : "fr/blog",
+                "priority": 0.69,
+                "canonical": "fr/blog",
                 "siteImageShare": "assets/images/share.png"
             },
             "components": [
                 {
                     "component": "Introduction",
-                    "data" : {
+                    "data": {
                         "anchor": "",
-                        "class" : "introduction-default",
+                        "class": "introduction-default",
                         "subtitle": "Un système de Blog",
                         "title": "Publiez vos articles avec le composant 'Blog'",
                         "text": "Le projet prévoit un système de blog et ses urls dynamiques et optimisés pour le référençement. Chaque articles à sont url propre pour afficher la page de son contenu."
@@ -364,7 +393,7 @@
                 {
                     "component": "Blog",
                     "data": {
-                        "anchor" : "",
+                        "anchor": "",
                         "class": "blog-default",
                         "items": [
                             {
@@ -406,17 +435,37 @@
         },
         "fr/composants": {
             "seo": {
-                "title": "À propos",
+                "title": "Composants",
                 "description": "Page de présentation",
-                "priority": 0.6,
-                "canonical" : "fr/composants",
+                "priority": 0.59,
+                "canonical": "fr/composants",
                 "siteImageShare": "assets/images/share.png"
             },
             "components": [
                 {
+                    "component": "Cta",
+                    "data": {
+                        "anchor": "",
+                        "class": "cta-default",
+                        "subtitle": "Severin",
+                        "title": "Une <b class='color_primary'>architecture moderne</b> et ultra <b class='color_primary'>performante</b>",
+                        "text": "Construisez des sites performants grâce à une architecture component-based mêlant PHP, JSON, SCSS et Vite.",
+                        "primarybutton": {
+                            "title": "Découvrir",
+                            "url": "#decouvrir",
+                            "target": ""
+                        },
+                        "secondarybutton": {
+                            "title": "Télécharger",
+                            "url": "https://github.com/ProjetsMerlin/Severin",
+                            "target": "_blank"
+                        }
+                    }
+                },
+                {
                     "component": "Hero",
                     "data": {
-                        "anchor" : "",
+                        "anchor": "",
                         "class": "hero-about",
                         "image": "assets/images/hero-about.jpg",
                         "subtitle": "Qui sommes-nous ?",
@@ -431,7 +480,7 @@
                 {
                     "component": "Hero",
                     "data": {
-                        "anchor" : "",
+                        "anchor": "",
                         "class": "hero-about inverted",
                         "image": "assets/images/hero.jpg",
                         "subtitle": "Qui sommes-nous",
@@ -446,7 +495,7 @@
                 {
                     "component": "Timeline",
                     "data": {
-                        "anchor" : "",
+                        "anchor": "",
                         "class": "timeline-default",
                         "subtitle": "Notre par_",
                         "title": "Les grandes étapes du projet",
@@ -580,16 +629,36 @@
                         "class": "slider-default",
                         "anchor": "",
                         "items": [
-                            { "image": "https://picsum.photos/id/1015/1200/800" },
-                            { "image": "https://picsum.photos/id/1025/1200/800" },
-                            { "image": "https://picsum.photos/id/1035/1200/800" },
-                            { "image": "https://picsum.photos/id/1040/1200/800" },
-                            { "image": "https://picsum.photos/id/1050/1200/800" },
-                            { "image": "https://picsum.photos/id/1035/1200/800" },
-                            { "image": "https://picsum.photos/id/1060/1200/800" },
-                            { "image": "https://picsum.photos/id/1070/1200/800" },
-                            { "image": "https://picsum.photos/id/1050/1200/800" },
-                            { "image": "https://picsum.photos/id/1080/1200/800" }
+                            {
+                                "image": "https://picsum.photos/id/1015/1200/800"
+                            },
+                            {
+                                "image": "https://picsum.photos/id/1025/1200/800"
+                            },
+                            {
+                                "image": "https://picsum.photos/id/1035/1200/800"
+                            },
+                            {
+                                "image": "https://picsum.photos/id/1040/1200/800"
+                            },
+                            {
+                                "image": "https://picsum.photos/id/1050/1200/800"
+                            },
+                            {
+                                "image": "https://picsum.photos/id/1035/1200/800"
+                            },
+                            {
+                                "image": "https://picsum.photos/id/1060/1200/800"
+                            },
+                            {
+                                "image": "https://picsum.photos/id/1070/1200/800"
+                            },
+                            {
+                                "image": "https://picsum.photos/id/1050/1200/800"
+                            },
+                            {
+                                "image": "https://picsum.photos/id/1080/1200/800"
+                            }
                         ]
                     }
                 }
@@ -600,15 +669,15 @@
                 "title": "FAQ",
                 "description": "Foire aux questions",
                 "priority": 0.5,
-                "canonical" : "fr/a-propos",
+                "canonical": "fr/a-propos",
                 "siteImageShare": "assets/images/share.png"
             },
             "components": [
                 {
                     "component": "Introduction",
-                    "data" : {
+                    "data": {
                         "anchor": "",
-                        "class" : "introduction-default bg_background",
+                        "class": "introduction-default bg_background",
                         "subtitle": "FAQ",
                         "title": "Questions fréquentes",
                         "text": "Retrouvez les réponses aux questions les plus courantes concernant notre fonctionnement."
@@ -617,7 +686,7 @@
                 {
                     "component": "Faq",
                     "data": {
-                        "anchor" : "",
+                        "anchor": "",
                         "class": "faq-default",
                         "items": [
                             {
@@ -641,16 +710,16 @@
             "seo": {
                 "title": "Contact",
                 "description": "Page de contact",
-                "priority": 0.8,
-                "canonical" : "fr/contact",
+                "priority": 0.80,
+                "canonical": "fr/contact",
                 "siteImageShare": "assets/images/share.png"
             },
             "components": [
                 {
                     "component": "Introduction",
-                    "data" : {
+                    "data": {
                         "anchor": "",
-                        "class" : "introduction-default",
+                        "class": "introduction-default",
                         "subtitle": "Localisation",
                         "title": "Nous trouver",
                         "text": "Retrouvez-nous directement via Google Maps et venez découvrir nos locaux."
@@ -659,28 +728,28 @@
                 {
                     "component": "Map",
                     "data": {
-                        "anchor" : "",
+                        "anchor": "",
                         "class": "map-default",
                         "embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2525.250566830656!2d4.392409492394866!3d50.733841393822075!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c3d025d6c2d683%3A0xd7561a18e483f75b!2sAv.%20du%20Manoir%204%2C%201640%20Rhode-Saint-Gen%C3%A8se!5e0!3m2!1sfr!2sbe!4v1778754826364!5m2!1sfr!2sbe"
                     }
                 }
             ]
         },
-        "fr/merci" : {
+        "fr/merci": {
             "seo": {
                 "title": "Merci",
                 "description": "Page de remerciement",
                 "priority": 0.2,
-                "canonical" : "fr/merci",
+                "canonical": "fr/merci",
                 "siteImageShare": "assets/images/share.png"
             },
             "components": [
                 {
                     "component": "Cta",
                     "data": {
-                        "anchor" : "",
+                        "anchor": "",
                         "class": "cta-default",
-                        "subtitle": "Merci !",
+                        "subtitle": "Merci",
                         "title": "Votre message a été envoyé avec succès.",
                         "text": "Nous vous répondrons dans les plus brefs délais.",
                         "primarybutton": {
@@ -693,10 +762,10 @@
             ]
         },
         "robots.txt": {
-            "hideFolder" : "/admin"
+            "hideFolder": "/admin"
         },
         "sitemap.xml": {
-            "formatDate" : "Y-m-d"
+            "formatDate": "Y-m-d"
         }
     }
 }
