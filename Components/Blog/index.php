@@ -11,16 +11,16 @@ function renderBlog(Array $data)
     <?php if ( $post['image'] ) : ?>
     <figure class="single-image">
         <img 
-        lazy="loading" 
+        loading="lazy"
         src="<?= $post['image'] ?>" 
         alt="<?= $post['title'] ?>"
         title="<?= $post['title'] ?>">
     </figure>
     <?php endif; ?>
     <div class="single-content">
-        <date class="single-date">
+        <time class="single-date">
             <?= $post['date'] ?? ""; ?>
-        </date>
+        </time>
         <h1 class="single-title">
             <?= $post['title'] ?? ""; ?>
         </h1>
